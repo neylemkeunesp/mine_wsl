@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    max-width: 600px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2em;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #f5f5f5;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px inset #ccc;
+}
+
+.counter, .timer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.emoji-btn {
+    background: none;
+    border: 2px outset #ccc;
+    font-size: 2em;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.1s;
+}
+
+.emoji-btn:hover {
+    transform: scale(1.1);
+}
+
+.emoji-btn:active {
+    border-style: inset;
+}
+
+.difficulty {
+    display: flex;
+    gap: 10px;
+}
+
+.difficulty-btn {
+    padding: 8px 16px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.difficulty-btn:hover {
+    background: #667eea;
+    color: white;
+}
+
+.difficulty-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+#game-board {
+    display: grid;
+    gap: 1px;
+    background: #999;
+    border: 3px inset #ccc;
+    padding: 5px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background: #c0c0c0;
+    border: 2px outset #c0c0c0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    user-select: none;
+}
+
+.cell:hover {
+    background: #d0d0d0;
+}
+
+.cell.revealed {
+    background: #e0e0e0;
+    border: 1px solid #999;
+    cursor: default;
+}
+
+.cell.revealed:hover {
+    background: #e0e0e0;
+}
+
+.cell.mine {
+    background: #ff4444;
+}
+
+.cell.flagged {
+    background: #c0c0c0;
+}
+
+.cell.flagged::after {
+    content: "🚩";
+}
+
+.cell.number-1 { color: #0000ff; }
+.cell.number-2 { color: #008000; }
+.cell.number-3 { color: #ff0000; }
+.cell.number-4 { color: #000080; }
+.cell.number-5 { color: #800000; }
+.cell.number-6 { color: #008080; }
+.cell.number-7 { color: #000000; }
+.cell.number-8 { color: #808080; }
+
+.game-over {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-over.hidden {
+    display: none;
+}
+
+.game-over-content {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.game-over-content h2 {
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+#play-again {
+    padding: 12px 24px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#play-again:hover {
+    background: #5a6fd8;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .cell {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+    }
+    
+    .controls {
+        gap: 10px;
+    }
+    
+    .info {
+        gap: 15px;
+        padding: 8px 15px;
+    }
+    
+    .difficulty {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .difficulty-btn {
+        padding: 6px 12px;
+        font-size: 0.9em;
+    }
+}

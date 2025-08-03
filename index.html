@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campo Minado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Campo Minado</h1>
+            <div class="controls">
+                <div class="info">
+                    <div class="counter">
+                        <span>💣</span>
+                        <span id="mine-count">10</span>
+                    </div>
+                    <button id="new-game" class="emoji-btn">😊</button>
+                    <div class="timer">
+                        <span>⏱️</span>
+                        <span id="timer">000</span>
+                    </div>
+                </div>
+                <div class="difficulty">
+                    <button class="difficulty-btn active" data-difficulty="easy">Fácil</button>
+                    <button class="difficulty-btn" data-difficulty="medium">Médio</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Difícil</button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div id="game-board"></div>
+            <div id="game-over" class="game-over hidden">
+                <div class="game-over-content">
+                    <h2 id="game-result"></h2>
+                    <button id="play-again">Jogar Novamente</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
